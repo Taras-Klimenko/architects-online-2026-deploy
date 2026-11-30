@@ -1,0 +1,35 @@
+name: CI / CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # 1. CI: проверяем, что клиент и сервер собираются без ошибок
+  ci:
+    name: CI (Build & Check)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install & build client
+        working-directory: ./client
+        env:
+          NEXT_PUBLIC_API_URL: https://owls2025.ru
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Install server dependencies
+        working-directory: ./server
+        run: npm ci
