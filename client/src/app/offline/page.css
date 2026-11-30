@@ -1,0 +1,44 @@
+.offline-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 24px 16px;
+}
+
+.offline-card {
+  max-width: 440px;
+  width: 100%;
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: rgba(14, 58, 138, 0.08);
+  border: 1px solid rgba(14, 58, 138, 0.2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.offline-card h1 {
+  font-size: 1.5rem;
+}
+
+.offline-card p {
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.offline-retry-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #0e3a8a;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.offline-retry-btn:hover {
+  background: #1d4ed8;
+}
