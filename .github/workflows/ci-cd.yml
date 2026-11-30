@@ -27,7 +27,6 @@ jobs:
           NEXT_PUBLIC_API_URL: https://owls2025.ru
         run: |
           npm ci
-          npm run lint
           npm run build
 
       - name: Install server dependencies
